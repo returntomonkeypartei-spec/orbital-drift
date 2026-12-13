@@ -1,34 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Orbital Drift</title>
-    <style>body { margin: 0; overflow: hidden; background: #000; color: #fff; font-family: sans-serif; } #ui { position: absolute; top: 10px; left: 10px; }</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Hyper Strike — Browser Car Soccer</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:"Segoe UI",system-ui,Arial,sans-serif;user-select:none}
+  #c{display:block;width:100%;height:100%}
+  .hud{position:fixed;color:#fff;z-index:5;pointer-events:none}
+  #scoreboard{top:14px;left:50%;transform:translateX(-50%);display:flex;gap:18px;align-items:center;
+    background:rgba(5,10,25,.72);border:1px solid rgba(120,160,255,.35);border-radius:12px;padding:8px 22px;
+    font-size:30px;font-weight:800;letter-spacing:1px;box-shadow:0 0 24px rgba(40,80,255,.35)}
+  #scoreboard .blue{color:#5ea0ff}#scoreboard .red{color:#ff5566}
+  #timer{font-size:22px;color:#dfe6ff;min-width:70px;text-align:center}
+  #stagelabel{font-size:12px;color:#9fb0d8;text-align:center;margin-top:2px}
+  #boostwrap{bottom:18px;left:50%;transform:translateX(-50%);width:280px}
+  #boostlabel{font-size:11px;letter-spacing:2px;color:#9fb0d8;text-align:center;margin-bottom:4px}
+  #boostbar{height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid rgba(120,200,255,.4)}
+  #boostfill{height:100%;width:100%;background:linear-gradient(90deg,#ff9d2e,#ffe36e);border-radius:6px}
+  #centermsg{top:34%;left:50%;transform:translate(-50%,-50%);font-size:64px;font-weight:900;
+    text-shadow:0 0 30px rgba(255,180,40,.9);opacity:0;transition:opacity .25s;white-space:nowrap}
+  #endmsg{top:40%;left:50%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;display:none;
+    text-shadow:0 0 26px rgba(94,160,255,.8)}
+  #start{position:fixed;inset:0;z-index:10;background:rgba(3,6,14,.88);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:#fff;text-align:center;gap:14px}
+  #start h1{font-size:52px;margin:0;font-weight:900;letter-spacing:2px}
+  #start .sub{color:#9fb0d8;font-size:15px}
+  #start .key{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+    border-radius:6px;padding:2px 9px;margin:0 3px;font-family:monospace;font-size:14px}
+  #start .go{margin-top:10px;font-size:18px;color:#ffe36e;font-weight:700}
+  #hint{bottom:64px;left:14px;font-size:12px;color:#7f8db0;z-index:5}
+  @media (max-width:600px){#scoreboard{font-size:20px;padding:6px 12px}#centermsg{font-size:38px}}
+</style>
 </head>
 <body>
-    <div id="ui"><h1>Orbital Drift</h1><p>Agent-built 3D Simulation</p></div>
-    <script type="module">
-        import * as THREE from 'https://esm.sh/three';
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        document.body.appendChild(renderer.domElement);
+<canvas id="c"></canvas>
 
-        const star = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 32), new THREE.MeshBasicMaterial({color: 0xffff00}));
-        scene.add(star);
-        const planet = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 32), new THREE.MeshBasicMaterial({color: 0x0000ff}));
-        scene.add(planet);
+<div class="hud" id="scoreboard">
+  <span class="blue" id="scoreBlue">0</span><span id="timer">3:00</span><span class="red" id="scoreRed">0</span>
+</div>
+<div class="hud" id="stagelabel">HYPER STRIKE</div>
+<div class="hud" id="boostwrap">
+  <div id="boostlabel">BOOST</div>
+  <div id="boostbar"><div id="boostfill"></div></div>
+</div>
+<div class="hud" id="centermsg"></div>
+<div class="hud" id="endmsg"></div>
+<div class="hud" id="hint">WASD drive &middot; SPACE jump &middot; SHIFT boost &middot; P pause &middot; R restart</div>
 
-        camera.position.z = 5;
-        let t = 0;
-        function animate() {
-            requestAnimationFrame(animate);
-            t += 0.01;
-            planet.position.x = Math.cos(t) * 2;
-            planet.position.z = Math.sin(t) * 2;
-            renderer.render(scene, camera);
-        }
-        animate();
-    </script>
+<div id="start">
+  <h1>HYPER STRIKE</h1>
+  <div class="sub">Car soccer in the browser &mdash; built from scratch with Three.js</div>
+  <div>
+    <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> drive
+    &nbsp;&nbsp;<span class="key">SPACE</span> jump &nbsp;&nbsp;<span class="key">SHIFT</span> boost
+  </div>
+  <div class="sub">Score on the orange goal. Beat the red AI. Sudden death after 3:00.</div>
+  <div class="go">PRESS ANY KEY TO START</div>
+</div>
+
+<script type="module" src="./game.js"></script>
 </body>
 </html>
